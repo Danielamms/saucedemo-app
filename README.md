@@ -103,6 +103,17 @@ Running on Sauce Labs uses Environment Variables to authenticate credentials. Yo
 
 > Make sure you've added the `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` variables to your environment variables.
 
+### Cypress
+Cypress E2E tests are also available in the root project. Install dependencies with `npm install` and start the app in another terminal with `npm start` (available at `http://localhost:3000/`). Then use:
+
+    npm run cy:open
+
+To run the tests headlessly:
+
+    npm run cy:run
+
+The `cypress` directory keeps specs in `e2e`, test data in `fixtures`, and shared workflows and selectors in `support/actions` and `support/locators`. Set `CYPRESS_BASE_URL` to test against a different running instance.
+
 ### Visual Component Testing
 Components are visually tested with [Sauce Visual's Storybook integration](https://docs.saucelabs.com/visual-testing/integrations/storybook/) (`@saucelabs/visual-storybook`):
 
