@@ -48,10 +48,7 @@ const CheckOutStepOne = ({ history }) => {
       return setError("Last Name is required");
     }
 
-    if (!postalCode) {
-      return setError("Postal Code is required");
-    }
-
+    
     // If we're here, we have our required info. Redirect!
     history.push(ROUTES.CHECKOUT_STEP_TWO, {
       state: { firstName, lastName, postalCode },

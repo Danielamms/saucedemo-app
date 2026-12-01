@@ -100,14 +100,28 @@ describe("CheckOutStepOne", () => {
     expect(screen.getByText(/Last Name is required/i)).toBeInTheDocument();
   });
 
-  it("should set the no zip code state when the checkout button is being pressed", () => {
-    const { getByTestId } = renderCheckout();
-    fireEvent.change(getByTestId("firstName"), { target: { value: "John" } });
-    fireEvent.change(getByTestId("lastName"), { target: { value: "Smith" } });
-    fireEvent.submit(getByTestId("continue"));
-    expect(getByTestId("error")).toBeInTheDocument();
-    expect(screen.getByText(/Postal Code is required/i)).toBeInTheDocument();
-  });
+it("should set the no zip code state when the checkout button is being pressed", () => {
+   const { getByTestId } = renderCheckout(); 
+   fireEvent.change(getByTestId("firstName"), { target: { value: "John" } });
+   fireEvent.change(getByTestId("lastName"), { target: { value: "Smith" } });
+   fireEvent.submit(getByTestId("continue"));
+    expect(getByTestId("error")).toBeInTheDocument(); 
+    expect(screen.getByText(/Postal Code is required/i)).toBeInTheDocument(); }); 
+
+
+it("advances to checkout overview without a postal code", () => {
+  const { getByTestId } = renderCheckout();
+
+  fireEvent.change(getByTestId("firstName"), { target: { value: "John" } });
+  fireEvent.change(getByTestId("lastName"), { target: { value: "Smith" } });
+
+  expect(getByTestId("postalCode")).toHaveValue("");
+  fireEvent.submit(getByTestId("continue"));
+
+  expect(window.location.pathname).toBe("/checkout-step-two.html");
+});
+
+
 
   it("should redirect to the checkout when valid date is used", () => {
     const { getByTestId } = renderCheckout();
