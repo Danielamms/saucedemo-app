@@ -43,6 +43,7 @@
     "playwright": "^1.61.1",
     "prettier": "^3.9.4",
     "prop-types": "^15.7.2",
+    "start-server-and-test": "^3.0.13",
     "storybook": "^10.6.3",
     "vite": "^8.3.5",
     "wait-on": "^9.0.10"
@@ -62,7 +63,10 @@
     "storybook": "storybook dev -p 6006",
     "build.storybook": "storybook build",
     "postbuild.storybook": "cd scripts && ./postbuild.sh",
-    "backtrace.sourcemaps": "backtrace-js run"
+    "backtrace.sourcemaps": "backtrace-js run",
+    "qa:jenkins:serve": "npm --prefix app-develop run preview -- --host 127.0.0.1 --port 4180 --strictPort",
+    "qa:jenkins:run": "cypress run --e2e --config baseUrl=http://127.0.0.1:4180",
+    "qa:jenkins": "start-server-and-test qa:jenkins:serve http-get://127.0.0.1:4180 qa:jenkins:run"
   },
   "browserslist": {
     "production": [
