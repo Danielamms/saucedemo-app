@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+    }
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
+    stages {
+        stage('Preparar testes da QA') {
+            steps {
+                bat 'git log -1 --oneline'
+                bat 'npm.cmd ci'
+            }
+        }
+
+        stage('Baixar e compilar o aplicativo da develop') {
+            steps {
+                dir('app-develop') {
+                    git branch: 'develop',
+                        poll: true,
+                        url: 'https://github.com/Danielamms/saucedemo-app.git'
+                    bat 'git log -1 --oneline'
+                    bat 'npm.cmd ci'
+                    bat 'npm.cmd run build'
+                }
+            }
+        }
+
+        stage('Rodar a regressao Cypress') {
+            steps {
+                bat 'npm.cmd run qa:jenkins'
+            }
+        }
+    }
+}
