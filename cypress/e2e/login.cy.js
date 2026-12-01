@@ -26,4 +26,26 @@ describe("Login", () => {
       "Sorry, this user has been locked out.",
     );
   });
+
+
+it("shows the correct error message when the password is wrong", () => {
+  cy.fixture("users").then(({ standard }) => {
+    login({
+      ...standard,
+      password: "senha-incorreta",
+    });
+  });
+
+  cy.get(loginLocators.error)
+    .should("be.visible")
+    .and("have.text", "Epic sadface: Username and password do not match");
+
+  cy.location("pathname").should("eq", "/");
+});
+
+
+
+
+
+
 });
